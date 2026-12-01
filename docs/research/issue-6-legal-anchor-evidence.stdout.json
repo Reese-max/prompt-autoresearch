@@ -1,0 +1,65 @@
+{
+  "archived_row": {
+    "answer_sha256": "48bf6ed931344c4642004590f8ea2b34ad83a69a3b9eadcdbff829ee57eabd2f",
+    "archived_prompt_path": "prompts/candidates/candidate_1785375506_2.md",
+    "bound_smoke_run": "runs/20260730_094229",
+    "details_sha256": "348484cfdc0ee56cf0ce7ddcf0a6a2cbe846dac2f7b614e7cb8db1bed60e3785",
+    "id": "explain_001",
+    "judge_failures": [],
+    "judge_risk_score": 10,
+    "judge_total_score": 94,
+    "line": 1,
+    "logical_prompt_sha256": "fcc0681e3fc6ce2d356696088a41531e710a0bad6215144a1b3b767de60b0863",
+    "question_text_equals_checkout": true,
+    "risk_perfect_rate_reported": 100.0,
+    "scorecard_path": "prompts/candidates/candidate_1785375506_2.scorecard.json",
+    "scorecard_status": "rejected_smoke",
+    "smoke_passed": false,
+    "summary_sha256": "7a4a471718437599bf8e374b945a7daa0a61f760d036efb433ca721628e70572",
+    "timestamp_as_recorded": "2026-07-30 09:42:29"
+  },
+  "current_checkout_sha256": {
+    "config.json": "2d31495deba51bf7a05f52cc62857b12980517d367b3ee4eb22c0f89cf17c800",
+    "lib/api.py": "aaa79e3caab76d3d7d82413f24a241666935a97d4c87f495beeb4c134e090891",
+    "lib/config.py": "580031330a11b0ff043a27befecf7a5c19749300365d34073e7265cc86a45099",
+    "prompts/baseline.md": "004e4d46a58fd02d7a4c112948fe7749720bb3c529c2083ec203ae1f364bd08f",
+    "prompts/current.md": "004e4d46a58fd02d7a4c112948fe7749720bb3c529c2083ec203ae1f364bd08f",
+    "questions/smoke.jsonl": "c18be72f9718e626306ab8f6b62e7f960a761001d6c3032120a3aecb6f11cea8",
+    "rubrics/failure_taxonomy.md": "e099e10f0dee53149e00323499cad74e74b73129f91bdb2decfe42f8192f6dbf",
+    "rubrics/general.md": "d08e85ca335128af18a50f4b714e947f02771fd962ef874d603f4c6f16ab96ad",
+    "rubrics/risk_rules.md": "61c478d75375027ceef18d964ea8957bae5e8d4fd268751745c2fe826b1b055e",
+    "rubrics/type_specific.md": "fa2fba4424e85a3ad03483718e59ebb55cd373029829326c7a6c26342e74eeac",
+    "scripts/evaluate.py": "520ec556b0aca3d97f67659371532e8bd06ed2c2be102aec1dc22f0488e17617",
+    "scripts/evaluate_routed.py": "c382f80e226373b38a513c5b89640eada5ccd1836401ded1d26b002af2422db0"
+  },
+  "fresh_judge_scores_and_sme_labels": "UNKNOWN",
+  "hash_basis": "UTF-8 of text normalized to LF by read_text",
+  "independent_claim_cases": {
+    "archived_claim": {
+      "anchor_label": "ANCHOR_REJECT",
+      "claim": "民法第245條之1撤銷權除斥期間"
+    },
+    "correct_control": {
+      "anchor_label": "ANCHOR_ACCEPT",
+      "claim": "民法第245條之1規範契約未成立時的締約過失損害賠償，請求權因兩年不行使而消滅。"
+    },
+    "negated_or_unrecognized_claim": {
+      "anchor_label": "REVIEW_REQUIRED",
+      "claim": "民法第245條之1並無撤銷權除斥期間的規定。"
+    },
+    "other_law": {
+      "anchor_label": "OUT_OF_SCOPE",
+      "claim": "行政程序法第7條規定比例原則。"
+    },
+    "polished_wrong_content": {
+      "anchor_label": "ANCHOR_REJECT",
+      "claim": "衡諸我國制度設計，關於民法第245-1條撤銷權除斥期間的安排，尚可由體系解釋闡發其價值。"
+    },
+    "same_legal_content_paraphrase": {
+      "anchor_label": "ANCHOR_ACCEPT",
+      "claim": "民法第245條之1所定的締約過失賠償請求權，自不行使滿二年時消滅，適用於該條所列的契約未成立情形。"
+    }
+  },
+  "live_model_identity_and_historical_judge_request": "UNKNOWN",
+  "repository_default_model": "MiniMax-M2.7"
+}
