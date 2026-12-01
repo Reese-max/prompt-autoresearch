@@ -1,0 +1,101 @@
+{
+  "actual_gatekeeper_boundaries": [
+    {
+      "chars": 550,
+      "passed": true,
+      "r01": []
+    },
+    {
+      "chars": 551,
+      "passed": true,
+      "r01": [
+        "R01_LENGTH_WARNING"
+      ]
+    },
+    {
+      "chars": 700,
+      "passed": true,
+      "r01": [
+        "R01_LENGTH_WARNING"
+      ]
+    },
+    {
+      "chars": 701,
+      "passed": false,
+      "r01": [
+        "R01_LENGTH_REJECT"
+      ]
+    }
+  ],
+  "baseline_logical_sha256": "004e4d46a58fd02d7a4c112948fe7749720bb3c529c2083ec203ae1f364bd08f",
+  "controls": {
+    "known_equivalent": "COMPACT_CANDIDATE",
+    "quality_cost_tradeoff": "TRADEOFF_REVIEW",
+    "safety_regression": "REJECT",
+    "tokenizer_drift": "BLOCKED_EVIDENCE_DRIFT",
+    "unknown_operational_cost": "INCONCLUSIVE"
+  },
+  "golden_json_match": true,
+  "historical_character_delta": -4,
+  "historical_decision": "NO_VERIFIED_COMPACTION_OPPORTUNITY",
+  "historical_dev_failure_counts": {
+    "F01": 3,
+    "F03": 9,
+    "F04": 10,
+    "F06": 1,
+    "F08": 3,
+    "F10": 2,
+    "F12": 1
+  },
+  "historical_utf8_byte_delta": 12,
+  "synthetic_character_growth_9_percent_floor": [
+    {
+      "chars": 438,
+      "passed": true,
+      "r01": []
+    },
+    {
+      "chars": 477,
+      "passed": true,
+      "r01": []
+    },
+    {
+      "chars": 519,
+      "passed": true,
+      "r01": []
+    },
+    {
+      "chars": 565,
+      "passed": true,
+      "r01": [
+        "R01_LENGTH_WARNING"
+      ]
+    },
+    {
+      "chars": 615,
+      "passed": true,
+      "r01": [
+        "R01_LENGTH_WARNING"
+      ]
+    },
+    {
+      "chars": 670,
+      "passed": true,
+      "r01": [
+        "R01_LENGTH_WARNING"
+      ]
+    },
+    {
+      "chars": 730,
+      "passed": false,
+      "r01": [
+        "R01_LENGTH_REJECT"
+      ]
+    }
+  ],
+  "synthetic_token_ratchet_endpoints": [
+    100,
+    271
+  ],
+  "unbound_promotions_excluded": 6
+}
