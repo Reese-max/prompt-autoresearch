@@ -23,6 +23,8 @@
 
 在 repo 根目錄執行 `python -X utf8 -B docs/research/issue-5-complexity-evidence.py`。Python 3.12.13、exit 0，PR #16 JSON 全欄位比對相同。 [實驗程式](issue-5-complexity-evidence.py) · [原始輸出](issue-5-complexity-evidence.stdout.json)
 
+補充收據 `generated_compaction_gate_evidence` 綁定合成去重控制組的前後提示詞雜湊，將生成的 450 字候選實際送入既有 Gatekeeper，結果為 `PASS`。Smoke、DEV、Holdout 都標為 `UNVERIFIED`，晉升許可為 `false`。長度控制與缺陷計數使用已凍結的歷史資料，可在更新現行 baseline 後重播。
+
 ## 外部來源重查（2026-12-02）
 
 | 來源 | 本次核對 |

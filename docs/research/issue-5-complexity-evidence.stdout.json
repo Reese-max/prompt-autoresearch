@@ -35,6 +35,19 @@
     "tokenizer_drift": "BLOCKED_EVIDENCE_DRIFT",
     "unknown_operational_cost": "INCONCLUSIVE"
   },
+  "generated_compaction_gate_evidence": {
+    "baseline_sha256": "f583d08af094d4c084384128136d0261cd1142c4ad9b991e882c7593eec03a1c",
+    "candidate_sha256": "5dc5a73400f805b939064230dfb7ac32fc586c0ae41a9f7d115188193e41b5f6",
+    "gatekeeper_rules": [],
+    "gates": {
+      "Dev": "UNVERIFIED",
+      "Gatekeeper": "PASS",
+      "Holdout": "UNVERIFIED",
+      "Smoke": "UNVERIFIED"
+    },
+    "promotion_allowed": false,
+    "scope": "SYNTHETIC_DUPLICATE_CONTROL"
+  },
   "golden_json_match": true,
   "historical_character_delta": -4,
   "historical_decision": "NO_VERIFIED_COMPACTION_OPPORTUNITY",
