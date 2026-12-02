@@ -27,6 +27,8 @@
 
 在 repo 根目錄執行 `python -X utf8 -B docs/research/issue-6-legal-anchor-evidence.py`。Python 3.12.13、exit 0。腳本從原 JSONL 取出命題並驗證 provenance，以從法源人工確認的固定對照標記回放。合成對照只替換一項法律命題或措辭，完整回答的品質沒有重評。已公開的歷史樣本與控制可供回歸，往後效度盲測使用獨立未公開的 anchors。 [實驗程式](issue-6-legal-anchor-evidence.py) · [原始輸出](issue-6-legal-anchor-evidence.stdout.json)
 
+重播由候選 scorecard 綁定至 `runs/20260730_094229`，並核對該次 Smoke 的 details 與 summary 雜湊，後續評估更新 `runs/latest` 後仍可重跑。歷史個案輸出 `REVIEW_REQUIRED` 與 `RISK_MISMATCH`。裁判變異、專家一致性仍為 `UNKNOWN`，現行裁判待執行 `NEEDS_RUNTIME_VERIFICATION`。
+
 ## 外部研究（2026-12-02）
 
 - LangSmith 現行文件仍描述選取 run、由 human expert 標記、測試裁判與人類標記差異。Pairwise queue 可在指定 rubric 下判斷 A 勝、B 勝或等價。可移用人工標記流程。 [Align Evaluator](https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback) · [Pairwise annotation](https://docs.langchain.com/langsmith/annotation-queues)

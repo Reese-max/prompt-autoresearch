@@ -60,6 +60,14 @@
       "claim": "民法第245條之1所定的締約過失賠償請求權，自不行使滿二年時消滅，適用於該條所列的契約未成立情形。"
     }
   },
+  "judge_variance": "UNKNOWN",
   "live_model_identity_and_historical_judge_request": "UNKNOWN",
-  "repository_default_model": "MiniMax-M2.7"
+  "repository_default_model": "MiniMax-M2.7",
+  "review": {
+    "decision": "REVIEW_REQUIRED",
+    "reason": "RISK_MISMATCH",
+    "runtime_verification": "NEEDS_RUNTIME_VERIFICATION",
+    "scope": "ARCHIVED_SMOKE_ROW",
+    "sme_agreement": "UNKNOWN"
+  }
 }
