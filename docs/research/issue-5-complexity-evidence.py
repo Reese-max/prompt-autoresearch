@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from research.complexity_pareto import experiment
+from research.complexity_pareto import GATES, experiment
 from scripts.gatekeeper import run_gatekeeper
 
 
@@ -22,7 +22,9 @@ def main():
     replay = experiment(ROOT)
     assert replay == read_json("docs/research/complexity-pareto-report-v1.json")
     assert replay["active"] is False and replay["promotion_allowed"] is False
-    prompt = (ROOT / "prompts/baseline.md").read_text(encoding="utf-8")
+    manifest = read_json("research/fixtures/complexity-history-v1.json")
+    historical_inputs = {entry["role"]: entry["content"] for entry in manifest["artifacts"]}
+    prompt = historical_inputs["current_baseline"]
     assert len(prompt) == 438
 
     def gate(target):
@@ -45,15 +47,31 @@ def main():
     while ratchet[-1]["passed"]:
         ratchet.append(gate(ratchet[-1]["chars"] * 109 // 100))
 
+    compaction = replay["synthetic_duplicate_compaction_patch"]
+    candidate_text = compaction["candidate_text"]
+    candidate_sha256 = sha256(candidate_text.encode("utf-8")).hexdigest()
+    if candidate_sha256 != compaction["candidate_sha256"]:
+        raise ValueError("generated compaction does not match its receipt")
+    passed, violations = run_gatekeeper(candidate_text)
+    gates = dict.fromkeys(GATES, "UNVERIFIED")
+    gates["Gatekeeper"] = "PASS" if passed else "FAIL"
+
     historical = replay["historical"]
-    dev_path = read_json("prompts/baseline.meta.json")["dev_run"].replace("\\", "/")
-    failure_counts = read_json(f"{dev_path}/summary.json")["failure_counts"]
+    failure_counts = json.loads(historical_inputs["dev_summary"])["failure_counts"]
     assert (failure_counts["F04"], failure_counts["F03"], failure_counts["F12"]) == (10, 9, 1)
     print(json.dumps({
         "golden_json_match": True,
         "baseline_logical_sha256": sha256(prompt.encode("utf-8")).hexdigest(),
         "actual_gatekeeper_boundaries": boundaries,
         "synthetic_character_growth_9_percent_floor": ratchet,
+        "generated_compaction_gate_evidence": {
+            "scope": "SYNTHETIC_DUPLICATE_CONTROL",
+            "baseline_sha256": compaction["baseline_sha256"],
+            "candidate_sha256": candidate_sha256,
+            "gates": gates,
+            "gatekeeper_rules": [v["rule"] for v in violations],
+            "promotion_allowed": False,
+        },
         "synthetic_token_ratchet_endpoints": [
             replay["ratchet"][0]["before_tokens"], replay["ratchet"][-1]["after_tokens"],
         ],
